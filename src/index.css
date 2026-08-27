@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-black: #050505;
+  --color-charcoal: #101112;
+  --color-dark-card: #151718;
+  --color-gold: #D9A52B;
+  --color-gold-bright: #F3BD3A;
+  --color-white: #F5F5F5;
+  --color-muted: #A5A5A5;
+  --color-light-bg: #F0F0F0;
+
+  --font-heading: "Bebas Neue", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-deep-black text-white font-body antialiased overflow-x-hidden;
+  }
+
+  ::selection {
+    @apply bg-gold/30 text-white;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gold-text-gradient {
+    background: linear-gradient(135deg, #D9A52B 0%, #F3BD3A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(5, 5, 5, 0.92) 0%,
+      rgba(5, 5, 5, 0.75) 45%,
+      rgba(5, 5, 5, 0.35) 70%,
+      rgba(5, 5, 5, 0.15) 100%
+    );
+  }
+
+  .gold-noise {
+    background-color: #D9A52B;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+  }
+
+  .section-dark-texture {
+    background-color: #050505;
+    background-image: radial-gradient(ellipse at 20% 50%, rgba(217, 165, 43, 0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(217, 165, 43, 0.02) 0%, transparent 40%);
+  }
+}
